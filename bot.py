@@ -9,7 +9,7 @@ from telebot import types
 # ---------- НАСТРОЙКИ (заполнить!) ----------
 
 # Токен от BotFather (вы его уже получили)
-BOT_TOKEN = "ВСТАВЬТЕ_СЮДА_ТОКЕН"
+BOT_TOKEN = "9001973109:AAGYswE7ds7SsP4GLCPP94iFcITmuFaWT4Y"
 
 # Ссылки из Продамуса (одна ссылка = один товар)
 PAY_GUIDE_COURIER    = "ССЫЛКА_ПРОДАМУС_ГАЙД_КУРЬЕР_499"
