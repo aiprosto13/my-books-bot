@@ -177,7 +177,8 @@ def show_product(call):
     kb.add(types.InlineKeyboardButton("💳 Оплатить", url=item["pay"]))
     kb.add(types.InlineKeyboardButton("✅ Я оплатил", callback_data="paid_" + key))
     bot.edit_message_text(
-        text, call.message.chat.id, call.message.message_id,
+    kb.row(types.KeyboardButton("💰 Оплата и возврат"))
+    text, call.message.chat.id, call.message.message_id,
         parse_mode="Markdown", reply_markup=kb,
     )
 
