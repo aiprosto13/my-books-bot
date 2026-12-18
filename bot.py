@@ -1,159 +1,130 @@
-# bot.py — бот «Гайды и книги»
-
-import os
+# -*- coding: utf-8 -*-
 import telebot
 from telebot import types
 
-BOT_TOKEN = os.getenv("BOT_TOKEN", "ВСТАВЬТЕ_ТОКЕН_ОТ_BOTFATHER")
+TOKEN = "9001973109:AAGpon2uVmYmERSXXthDnTRN0osv182iW4Y"
+OWNER_CONTACT = "aiprosto13@gmail.com"
 
-bot = telebot.TeleBot(BOT_TOKEN)
+# ---------- Платёжные ссылки (Продамус) ----------
 
-# ---------- КАТАЛОГ ----------
-
-GUIDES = {
-    "courier": {
-        "title": "Гайд «Работа курьером» — 499 Р",
-        "desc": "Как устроиться курьером в России: Яндекс Курьер, Деливери и другие сервисы, документы, сколько реально платят.",
-        "pay": "",  # сюда потом вставим ссылку оплаты из Продамуса
-        "file": "",  # сюда потом вставим file_id PDF-файла
-    },
-    "taxi": {
-        "title": "Гайд «Работа таксистом» — 399 Р",
-        "desc": "Как стать таксистом в России: подключение к паркам, Яндекс Такси, документы и доход.",
-        "pay": "", "file": "",
-    },
-    "rent": {
-        "title": "Гайд «Аренда авто под работу» — 299 Р",
-        "desc": "Как арендовать авто под работу курьером или таксистом в России: где искать, что проверить в договоре.",
-        "pay": "", "file": "",
-    },
-    "aggregators": {
-        "title": "Гайд «Все агрегаторы» — 299 Р",
-        "desc": "Обзор российских агрегаторов заказов для курьеров и таксистов: условия, комиссии, регистрация.",
-        "pay": "", "file": "",
-    },
-    "bundle": {
-        "title": "Комплект всех гайдов — 990 Р",
-        "desc": "Все четыре гайда дешевле, чем по отдельности: курьер + таксист + аренда + агрегаторы.",
-        "pay": "", "file": "",
-    },
+GUIDE_LINKS = {
+    "kurier":     "https://link.payform.ru/?paymentLinkId=5dcec7cf-857e-48bc-ab74-9d3fe1c31285",
+    "taksist":    "https://link.payform.ru/?paymentLinkId=c3184a60-5073-4b3b-b42b-36e0042a7fdc",
+    "arenda":     "https://link.payform.ru/?paymentLinkId=72706e19-54d9-4a15-a701-718dd19bc1c5",
+    "agregatory": "https://link.payform.ru/?paymentLinkId=8105ddec-7c82-4593-ad61-84e8b68115cb",
+    "komplekt":   "https://link.payform.ru/?paymentLinkId=27057fa8-65cd-40b1-8159-6ff5b90ebad6",
 }
 
-STORIES = {
-    "last_courier": {
-        "title": "Рассказ «Последний курьер» — 149 Р",
-        "desc": "Художественная проза про ночной город. Возрастной рейтинг: 12+.",
-        "pay": "", "file": "",
-    },
-    "novella": {
-        "title": "Повесть — 299 Р",
-        "desc": "Большая история про ночной город. Возрастной рейтинг: 12+.",
-        "pay": "", "file": "",
-    },
-    "surcharge_novella": {
-        "title": "Доплата «Повесть» (для купивших рассказ) — 150 Р",
-        "desc": "Продолжение со скидкой для тех, кто уже купил рассказ «Последний курьер».",
-        "pay": "", "file": "",
-    },
-    "night_rate": {
-        "title": "Рассказ «Ночной тариф» — 149 Р",
-        "desc": "Художественная проза про ночной город. Возрастной рейтинг: 12+.",
-        "pay": "", "file": "",
-    },
-    "house_no_9": {
-        "title": "Рассказ «Дом без девятого этажа» — 149 Р",
-        "desc": "Художественная проза про ночной город. Возрастной рейтинг: 12+.",
-        "pay": "", "file": "",
-    },
+STORY_LINKS = {
+    "rasskaz_posledniy_kurier":  "https://link.payform.ru/?paymentLinkId=307776c0-b51d-4d24-9a12-66d2483ee58c",
+    "povest_posledniy_kurier":   "https://link.payform.ru/?paymentLinkId=b7b960d0-8d23-4193-8e02-5a341c7c2b16",
+    "rasskaz_nocnoy_tarif":      "https://link.payform.ru/?paymentLinkId=9e3d5ca2-727b-4f95-8414-6946c96a5eae",
+    "rasskaz_dom_bez_9_etazha":  "https://link.payform.ru/?paymentLinkId=dc934817-fe61-4fd1-99f8-c048d3ec2719",
+    "rasskaz_posledniy_passazhir": "https://link.payform.ru/?paymentLinkId=23de10b5-24b7-4a7e-8d0e-30f42df6cf80",
+    "rasskaz_tarif_subbota":     "https://link.payform.ru/?paymentLinkId=9c92a91d-af06-424e-8027-af70220d4417",
 }
 
-REFUND_TEXT = (
-    "💰 Оплата и возврат\n\n"
-    "Оплата — банковской картой через защищённую платёжную страницу. "
-    "Чек приходит автоматически.\n\n"
-    "Возврат: цифровой товар надлежащего качества возврату и обмену "
-    "не подлежит — как и любая книга после прочтения.\n\n"
-    "Вернём деньги полностью, если: оплата прошла дважды, файл не пришёл "
-    "в течение 30 минут или файл повреждён.\n\n"
-    "Для возврата напишите мне сюда — отвечу в течение суток."
-)
+GUIDE_PRICES = {
+    "kurier": "499 ₽", "taksist": "399 ₽",
+    "arenda": "299 ₽", "agregatory": "299 ₽",
+    "komplekt": "990 ₽",
+}
 
-# ---------- МЕНЮ И РАЗДЕЛЫ ----------
+STORY_PRICES = {
+    "rasskaz_posledniy_kurier":  "149 ₽",
+    "povest_posledniy_kurier":   "299 ₽",
+    "rasskaz_nocnoy_tarif":      "149 ₽",
+    "rasskaz_dom_bez_9_etazha":  "149 ₽",
+    "rasskaz_posledniy_passazhir": "149 ₽",
+    "rasskaz_tarif_subbota":     "149 ₽",
+}
 
-def main_menu(chat_id):
-    kb = types.ReplyKeyboardMarkup(resize_keyboard=True)
-    kb.row(types.KeyboardButton("📚 Гайды"), types.KeyboardButton("📖 Художественные тексты"))
-    kb.row(types.KeyboardButton("💰 Оплата и возврат"), types.KeyboardButton("✅ Я оплатил"))
-    bot.send_message(
-        chat_id,
-        "Привет! 👋\n\n"
-        "Здесь можно купить гайды про работу курьером и таксистом в России "
-        "и художественные тексты про ночной город.\n\n"
-        "Все гайды написаны для РФ: российские сервисы, документы и оформление. "
-        "Вы в другой стране — напишите мне, подскажу, что подойдёт.\n\n"
-        "Выбирайте раздел 👇",
-        reply_markup=kb,
-    )
+bot = telebot.TeleBot(TOKEN, parse_mode="HTML")
 
+# ---------- Старт ----------
 
 @bot.message_handler(commands=["start"])
 def cmd_start(message):
-    main_menu(message.chat.id)
-
-
-def send_section(message, catalog, intro):
     kb = types.InlineKeyboardMarkup()
-    for key, item in catalog.items():
-        kb.add(types.InlineKeyboardButton(item["title"], callback_data="show_" + key))
-    bot.send_message(message.chat.id, intro, reply_markup=kb)
-
-
-@bot.message_handler(func=lambda m: m.text == "📚 Гайды")
-def section_guides(message):
-    send_section(message, GUIDES, "📚 Гайды — выберите интересующий:")
-
-
-@bot.message_handler(func=lambda m: m.text == "📖 Художественные тексты")
-def section_stories(message):
-    send_section(message, STORIES, "📖 Художественные тексты — выберите книгу:")
-
-
-@bot.callback_query_handler(func=lambda c: c.data.startswith("show_"))
-def show_item(call):
-    key = call.data[len("show_"):]
-    item = GUIDES.get(key) or STORIES.get(key)
-    bot.answer_callback_query(call.id)
-    if not item:
-        return
-    kb = types.InlineKeyboardMarkup()
-    if item["pay"]:
-        kb.add(types.InlineKeyboardButton("💰 Оплатить", url=item["pay"]))
-    else:
-        kb.add(types.InlineKeyboardButton("💰 Оплатить", callback_data="soon_" + key))
-    bot.send_message(call.message.chat.id, item["title"] + "\n\n" + item["desc"], reply_markup=kb)
-
-
-@bot.callback_query_handler(func=lambda c: c.data.startswith("soon_"))
-def pay_soon(call):
-    bot.answer_callback_query(call.id, "Оплата подключается — пока напишите «Я оплатил»", show_alert=True)
-
-
-@bot.message_handler(func=lambda m: m.text == "💰 Оплата и возврат")
-def refund_policy(message):
-    bot.send_message(message.chat.id, REFUND_TEXT)
-
-
-@bot.message_handler(func=lambda m: m.text == "✅ Я оплатил")
-def paid(message):
+    kb.row(
+        types.InlineKeyboardButton("🇷🇺 Я в России", callback_data="ru"),
+        types.InlineKeyboardButton("🌍 Я в другой стране", callback_data="not_ru"),
+    )
     bot.send_message(
         message.chat.id,
-        "Спасибо! 🙌\n\nОтправьте сюда скриншот оплаты — проверю и пришлю файл.",
+        "👋 Привет!\n\n"
+        "Этот бот создан для курьеров и таксистов, работающих <b>в России</b>.\n\n"
+        "Здесь вы найдёте практичные гайды о работе в доставке и такси, "
+        "а также рассказы и повесть, вдохновлённые этой работой.\n\n"
+        "Вы сейчас находитесь в России?",
+        reply_markup=kb,
     )
 
+@bot.callback_query_handler(func=lambda c: c.data == "not_ru")
+def not_ru(call):
+    bot.answer_callback_query(call.id)
+    bot.edit_message_text(
+        "Вы в другой стране — напишите мне лично, "
+        f"я подскажу, что подойдёт под ваше законодательство: {OWNER_CONTACT}",
+        call.message.chat.id, call.message.message_id,
+    )
 
-@bot.message_handler(func=lambda m: True)
-def fallback(message):
-    bot.send_message(message.chat.id, "Выберите раздел кнопками ниже 👇")
+@bot.callback_query_handler(func=lambda c: c.data == "ru")
+def to_menu(call):
+    bot.answer_callback_query(call.id)
+    main_menu(call.message.chat.id)
 
+# ---------- Главное меню ----------
 
-bot.infinity_polling()
+def main_menu(chat_id):
+    kb = types.InlineKeyboardMarkup()
+    kb.row(types.InlineKeyboardButton("🚚 Гайды", callback_data="guides"))
+    kb.row(types.InlineKeyboardButton("📖 Рассказы", callback_data="stories"))
+    kb.row(types.InlineKeyboardButton("💰 Оплата и возврат", callback_data="pay_info"))
+    bot.send_message(
+        chat_id,
+        "Главное меню. Выберите раздел 👇",
+        reply_markup=kb,
+    )
+
+def back_button():
+    kb = types.InlineKeyboardMarkup()
+    kb.row(types.InlineKeyboardButton("⬅️ В меню", callback_data="menu"))
+    return kb
+
+@bot.callback_query_handler(func=lambda c: c.data == "menu")
+def cb_menu(call):
+    bot.answer_callback_query(call.id)
+    try:
+        bot.delete_message(call.message.chat.id, call.message.message_id)
+    except Exception:
+        pass
+    main_menu(call.message.chat.id)
+
+# ---------- Гайды ----------
+
+GUIDE_LABELS = {
+    "kurier":     "Гайд для курьеров",
+    "taksist":    "Гайд для таксистов",
+    "arenda":     "Гайд «Аренда авто под работу»",
+    "agregatory": "Гайд «Все агрегаторы»",
+    "komplekt":   "Комплект всех гайдов",
+}
+
+@bot.callback_query_handler(func=lambda c: c.data == "guides")
+def cb_guides(call):
+    bot.answer_callback_query(call.id)
+    kb = types.InlineKeyboardMarkup()
+    for key, label in GUIDE_LABELS.items():
+        kb.row(types.InlineKeyboardButton(
+            f"🛒 {label} — {GUIDE_PRICES[key]}", url=GUIDE_LINKS[key]
+        ))
+    kb.row(types.InlineKeyboardButton("⬅️ В меню", callback_data="menu"))
+    bot.send_message(
+        call.message.chat.id,
+        "🚚 <b>Гайды</b>\n\n"
+        "Практичные инструкции от действующих курьеров и таксистов.\n\n"
+        "💡 Выгоднее взять <b>комплект всех гайдов за 990 ₽</b> — "
+        "вместо 1 499 ₽ по отдельности. Экономия 509 ₽.\n\n"
+        "Нажмите на нужный гайд — оплата откр
+    
