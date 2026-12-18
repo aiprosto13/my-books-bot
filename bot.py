@@ -2,7 +2,7 @@
 import telebot
 from telebot import types
 
-TOKEN = "9001973109:AAGYswE7ds7SsP4GLCPP94iFcITmuFaWT4Y"
+TOKEN = "9001973109:AAGpon2uVmYmERSXXthDnTRN0osv182iW4Y"
 OWNER_CONTACT = "aiprosto13@gmail.com"
 
 # ---------- Платёжные ссылки (Продамус) ----------
