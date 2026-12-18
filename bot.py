@@ -2,7 +2,7 @@
 import telebot
 from telebot import types
 
-TOKEN = "9001973109:AAGpon2uVmYmERSXXthDnTRN0osv182iW4Y"
+TOKEN = "9001973109:AAGYswE7ds7SsP4GLCPP94iFcITmuFaWT4Y"
 OWNER_CONTACT = "aiprosto13@gmail.com"
 
 # ---------- Платёжные ссылки (Продамус) ----------
@@ -64,7 +64,7 @@ def cmd_start(message):
 def not_ru(call):
     bot.answer_callback_query(call.id)
     bot.edit_message_text(
-        "Вы в другой стране — напишите мне лично, "
+        "Вы в другой стране — напишите мне на почту, "
         f"я подскажу, что подойдёт под ваше законодательство: {OWNER_CONTACT}",
         call.message.chat.id, call.message.message_id,
     )
@@ -126,5 +126,57 @@ def cb_guides(call):
         "Практичные инструкции от действующих курьеров и таксистов.\n\n"
         "💡 Выгоднее взять <b>комплект всех гайдов за 990 ₽</b> — "
         "вместо 1 499 ₽ по отдельности. Экономия 509 ₽.\n\n"
-        "Нажмите на нужный гайд — оплата откр
-    
+        "Нажмите на нужный гайд — оплата откроется на защищённой странице Продамус.",
+        reply_markup=kb,
+    )
+
+# ---------- Рассказы ----------
+
+STORY_LABELS = {
+    "rasskaz_posledniy_kurier":  "Рассказ «Последний курьер»",
+    "povest_posledniy_kurier":   "Повесть «Последний курьер»",
+    "rasskaz_nocnoy_tarif":      "Рассказ «Ночной тариф»",
+    "rasskaz_dom_bez_9_etazha":  "Рассказ «Дом без девятого этажа»",
+    "rasskaz_posledniy_passazhir": "Рассказ «Последний пассажир»",
+    "rasskaz_tarif_subbota":     "Рассказ «Тариф Суббота»",
+}
+
+@bot.callback_query_handler(func=lambda c: c.data == "stories")
+def cb_stories(call):
+    bot.answer_callback_query(call.id)
+    kb = types.InlineKeyboardMarkup()
+    for key, label in STORY_LABELS.items():
+        kb.row(types.InlineKeyboardButton(
+            f"📖 {label} — {STORY_PRICES[key]}", url=STORY_LINKS[key]
+        ))
+    kb.row(types.InlineKeyboardButton("⬅️ В меню", callback_data="menu"))
+    bot.send_message(
+        call.message.chat.id,
+        "📖 <b>Рассказы</b>\n\n"
+        "Художественная проза о жизни курьеров и таксистов — о ночных сменах, "
+        "пассажирах и дорогах. Рассказы — 149 ₽, повесть — 299 ₽.\n\n"
+        "Нажмите на название, чтобы купить и читать.",
+        reply_markup=kb,
+    )
+
+# ---------- Оплата и возврат ----------
+
+@bot.callback_query_handler(func=lambda c: c.data == "pay_info")
+def cb_pay_info(call):
+    bot.answer_callback_query(call.id)
+    bot.send_message(
+        call.message.chat.id,
+        "💰 <b>Оплата</b>\n\n"
+        "Оплата проходит на защищённой странице Продамус. После оплаты вы сразу "
+        "получаете доступ к материалу — всё приходит автоматически.\n\n"
+        "<b>Возврат</b>\n\n"
+        "Все материалы — электронные товары. Доступ открывается мгновенно, "
+        "поэтому возврат средств не производится. Покупая гайд или рассказ, вы "
+        "получаете описание его содержания на странице оплаты — ознакомьтесь перед покупкой.\n\n"
+        "Если возникла техническая проблема (файл не открылся, оплата прошла, "
+        f"а доступа нет) — напишите мне на почту: {OWNER_CONTACT}. Решим лично.",
+        reply_markup=back_button(),
+    )
+
+print("Бот запущен")
+bot.infinity_polling()
