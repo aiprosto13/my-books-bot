@@ -226,8 +226,11 @@ def cb_buy(call):
 
 @bot.pre_checkout_query_handler(func=lambda q: True)
 def pre_checkout(query):
-    # можно добавить доп. проверки; пока просто подтверждаем
+    #print(">>> Пришёл pre_checkout")
+  можно добавить доп. проверки; пока просто подтверждаем
     bot.answer_pre_checkout_query(query.id, ok=True)
+print(">>> Проверка пройдена, платёж одобрен")
+
 
 # ---------- Успешная оплата: выдача файла ----------
 
@@ -259,7 +262,8 @@ def deliver_files(chat_id, key):
 
 @bot.message_handler(content_types=["successful_payment"])
 def on_paid(message):
-    key = message.successful_payment.invoice_payload
+  print(">>> Оплата прошла:", message.successful_payment.invoice_payload)
+  key = message.successful_payment.invoice_payload
     deliver_files(message.chat.id, key)
 
 # ---------- Помощник: пересылка PDF боту -> file_id ----------
