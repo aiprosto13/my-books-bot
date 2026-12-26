@@ -1,43 +1,101 @@
 # -*- coding: utf-8 -*-
+"""
+Магазин гайдов и рассказов — нативная оплата через ЮKassa в Telegram.
+Библиотека: pyTelegramBotAPI (pip install pyTelegramBotAPI)
+
+ЧТО ЗАПОЛНИТЬ:
+1. TOKEN          — токен бота от @BotFather (новый! старый отозвать через /revoke)
+2. PROVIDER_TOKEN — платёжный токен ЮKassa из BotFather -> /mybots -> Payments
+                    тестовый вида ...:TEST:... (потом замените на ...:LIVE:...)
+3. file_id в CATALOG — паспорта файлов со склада (бот сам подскажет, см. ниже)
+"""
+
 import telebot
 from telebot import types
 
-TOKEN = "9001973109:AAGpon2uVmYmERSXXthDnTRN0osv182iW4Y"
+TOKEN = "9001973109:AAHCg4kLJAjnHrIrTUS_LCPCbIqVDtM8i9M"
+PROVIDER_TOKEN = "381764678:TEST:199935"
 OWNER_CONTACT = "aiprosto13@gmail.com"
 
-# ---------- Платёжные ссылки (Продамус) ----------
+# ---------- Каталог ----------
+# file_id: пока пустые строки — после пересылки PDF боту он ответит file_id,
+# скопируйте его сюда вместо ПУСТО.
+# Для "komplekt" файл не нужен: бот выдаст все 4 гайда сам.
 
-GUIDE_LINKS = {
-    "kurier":     "https://link.payform.ru/?paymentLinkId=5dcec7cf-857e-48bc-ab74-9d3fe1c31285",
-    "taksist":    "https://link.payform.ru/?paymentLinkId=c3184a60-5073-4b3b-b42b-36e0042a7fdc",
-    "arenda":     "https://link.payform.ru/?paymentLinkId=72706e19-54d9-4a15-a701-718dd19bc1c5",
-    "agregatory": "https://link.payform.ru/?paymentLinkId=8105ddec-7c82-4593-ad61-84e8b68115cb",
-    "komplekt":   "https://link.payform.ru/?paymentLinkId=27057fa8-65cd-40b1-8159-6ff5b90ebad6",
+CATALOG = {
+    # ---- Гайды ----
+    "kurier": {
+        "title": "Гайд для курьеров",
+        "price": 49900,          # в копейках: 49900 = 499 руб.
+        "file_id": "",
+        "type": "guide",
+    },
+    "taksist": {
+        "title": "Гайд для таксистов",
+        "price": 39900,
+        "file_id": "",
+        "type": "guide",
+    },
+    "arenda": {
+        "title": "Гайд «Аренда авто под работу»",
+        "price": 29900,
+        "file_id": "",
+        "type": "guide",
+    },
+    "agregatory": {
+        "title": "Гайд «Все агрегаторы»",
+        "price": 29900,
+        "file_id": "",
+        "type": "guide",
+    },
+    "komplekt": {
+        "title": "Комплект всех гайдов",
+        "price": 99000,
+        "file_id": "",           # не заполняется — собирается из 4 гайдов
+        "type": "bundle",
+        "includes": ["kurier", "taksist", "arenda", "agregatory"],
+    },
+    # ---- Рассказы и повесть ----
+    "rasskaz_posledniy_kurier": {
+        "title": "Рассказ «Последний курьер»",
+        "price": 14900,
+        "file_id": "",
+        "type": "story",
+    },
+    "povest_posledniy_kurier": {
+        "title": "Повесть «Последний курьер»",
+        "price": 29900,
+        "file_id": "",
+        "type": "story",
+    },
+    "rasskaz_nocnoy_tarif": {
+        "title": "Рассказ «Ночной тариф»",
+        "price": 14900,
+        "file_id": "",
+        "type": "story",
+    },
+    "rasskaz_dom_bez_9_etazha": {
+        "title": "Рассказ «Дом без девятого этажа»",
+        "price": 14900,
+        "file_id": "",
+        "type": "story",
+    },
+    "rasskaz_posledniy_passazhir": {
+        "title": "Рассказ «Последний пассажир»",
+        "price": 14900,
+        "file_id": "",
+        "type": "story",
+    },
+    "rasskaz_tarif_subbota": {
+        "title": "Рассказ «Тариф Суббота»",
+        "price": 14900,
+        "file_id": "",
+        "type": "story",
+    },
 }
 
-STORY_LINKS = {
-    "rasskaz_posledniy_kurier":  "https://link.payform.ru/?paymentLinkId=307776c0-b51d-4d24-9a12-66d2483ee58c",
-    "povest_posledniy_kurier":   "https://link.payform.ru/?paymentLinkId=b7b960d0-8d23-4193-8e02-5a341c7c2b16",
-    "rasskaz_nocnoy_tarif":      "https://link.payform.ru/?paymentLinkId=9e3d5ca2-727b-4f95-8414-6946c96a5eae",
-    "rasskaz_dom_bez_9_etazha":  "https://link.payform.ru/?paymentLinkId=dc934817-fe61-4fd1-99f8-c048d3ec2719",
-    "rasskaz_posledniy_passazhir": "https://link.payform.ru/?paymentLinkId=23de10b5-24b7-4a7e-8d0e-30f42df6cf80",
-    "rasskaz_tarif_subbota":     "https://link.payform.ru/?paymentLinkId=9c92a91d-af06-424e-8027-af70220d4417",
-}
-
-GUIDE_PRICES = {
-    "kurier": "499 ₽", "taksist": "399 ₽",
-    "arenda": "299 ₽", "agregatory": "299 ₽",
-    "komplekt": "990 ₽",
-}
-
-STORY_PRICES = {
-    "rasskaz_posledniy_kurier":  "149 ₽",
-    "povest_posledniy_kurier":   "299 ₽",
-    "rasskaz_nocnoy_tarif":      "149 ₽",
-    "rasskaz_dom_bez_9_etazha":  "149 ₽",
-    "rasskaz_posledniy_passazhir": "149 ₽",
-    "rasskaz_tarif_subbota":     "149 ₽",
-}
+def rub(kopeks):
+    return f"{kopeks // 100} ₽"
 
 bot = telebot.TeleBot(TOKEN, parse_mode="HTML")
 
@@ -81,11 +139,7 @@ def main_menu(chat_id):
     kb.row(types.InlineKeyboardButton("🚚 Гайды", callback_data="guides"))
     kb.row(types.InlineKeyboardButton("📖 Рассказы", callback_data="stories"))
     kb.row(types.InlineKeyboardButton("💰 Оплата и возврат", callback_data="pay_info"))
-    bot.send_message(
-        chat_id,
-        "Главное меню. Выберите раздел 👇",
-        reply_markup=kb,
-    )
+    bot.send_message(chat_id, "Главное меню. Выберите раздел 👇", reply_markup=kb)
 
 def back_button():
     kb = types.InlineKeyboardMarkup()
@@ -103,21 +157,15 @@ def cb_menu(call):
 
 # ---------- Гайды ----------
 
-GUIDE_LABELS = {
-    "kurier":     "Гайд для курьеров",
-    "taksist":    "Гайд для таксистов",
-    "arenda":     "Гайд «Аренда авто под работу»",
-    "agregatory": "Гайд «Все агрегаторы»",
-    "komplekt":   "Комплект всех гайдов",
-}
-
 @bot.callback_query_handler(func=lambda c: c.data == "guides")
 def cb_guides(call):
     bot.answer_callback_query(call.id)
     kb = types.InlineKeyboardMarkup()
-    for key, label in GUIDE_LABELS.items():
+    for key in ("kurier", "taksist", "arenda", "agregatory", "komplekt"):
+        item = CATALOG[key]
         kb.row(types.InlineKeyboardButton(
-            f"🛒 {label} — {GUIDE_PRICES[key]}", url=GUIDE_LINKS[key]
+            f"🛒 {item['title']} — {rub(item['price'])}",
+            callback_data=f"buy:{key}",
         ))
     kb.row(types.InlineKeyboardButton("⬅️ В меню", callback_data="menu"))
     bot.send_message(
@@ -126,28 +174,23 @@ def cb_guides(call):
         "Практичные инструкции от действующих курьеров и таксистов.\n\n"
         "💡 Выгоднее взять <b>комплект всех гайдов за 990 ₽</b> — "
         "вместо 1 499 ₽ по отдельности. Экономия 509 ₽.\n\n"
-        "Нажмите на нужный гайд — оплата откроется на защищённой странице Продамус.",
+        "Нажмите на нужный гайд — откроется окно оплаты прямо в Telegram.",
         reply_markup=kb,
     )
 
 # ---------- Рассказы ----------
 
-STORY_LABELS = {
-    "rasskaz_posledniy_kurier":  "Рассказ «Последний курьер»",
-    "povest_posledniy_kurier":   "Повесть «Последний курьер»",
-    "rasskaz_nocnoy_tarif":      "Рассказ «Ночной тариф»",
-    "rasskaz_dom_bez_9_etazha":  "Рассказ «Дом без девятого этажа»",
-    "rasskaz_posledniy_passazhir": "Рассказ «Последний пассажир»",
-    "rasskaz_tarif_subbota":     "Рассказ «Тариф Суббота»",
-}
-
 @bot.callback_query_handler(func=lambda c: c.data == "stories")
 def cb_stories(call):
     bot.answer_callback_query(call.id)
     kb = types.InlineKeyboardMarkup()
-    for key, label in STORY_LABELS.items():
+    for key in ("rasskaz_posledniy_kurier", "povest_posledniy_kurier",
+                "rasskaz_nocnoy_tarif", "rasskaz_dom_bez_9_etazha",
+                "rasskaz_posledniy_passazhir", "rasskaz_tarif_subbota"):
+        item = CATALOG[key]
         kb.row(types.InlineKeyboardButton(
-            f"📖 {label} — {STORY_PRICES[key]}", url=STORY_LINKS[key]
+            f"📖 {item['title']} — {rub(item['price'])}",
+            callback_data=f"buy:{key}",
         ))
     kb.row(types.InlineKeyboardButton("⬅️ В меню", callback_data="menu"))
     bot.send_message(
@@ -159,6 +202,87 @@ def cb_stories(call):
         reply_markup=kb,
     )
 
+# ---------- Счёт на оплату ----------
+
+@bot.callback_query_handler(func=lambda c: c.data.startswith("buy:"))
+def cb_buy(call):
+    bot.answer_callback_query(call.id)
+    key = call.data.split(":", 1)[1]
+    item = CATALOG.get(key)
+    if not item:
+        return
+    bot.send_invoice(
+        call.message.chat.id,
+        title=item["title"],
+        description=item["title"] + ". Файл PDF придёт сразу после оплаты.",
+        payload=key,                 # метка товара: бот по ней выдаст файл
+        provider_token=PROVIDER_TOKEN,
+        currency="RUB",
+        prices=[types.LabeledPrice(label=item["title"], amount=item["price"])],
+    )
+
+# ---------- Проверка перед списанием (обязательный шаг) ----------
+
+@bot.pre_checkout_query_handler(func=lambda q: True)
+def pre_checkout(query):
+    # можно добавить доп. проверки; пока просто подтверждаем
+    bot.answer_pre_checkout_query(query.id, ok=True)
+
+# ---------- Успешная оплата: выдача файла ----------
+
+def deliver_files(chat_id, key):
+    item = CATALOG[key]
+    if item["type"] == "bundle":
+        file_ids = [CATALOG[k]["file_id"] for k in item["includes"]]
+    else:
+        file_ids = [item["file_id"]]
+
+    missing = [i for i, fid in enumerate(file_ids) if not fid]
+    if missing:
+        bot.send_message(
+            chat_id,
+            "Оплата прошла, но файл ещё настраивается. Извините за задержку!\n"
+            f"Напишите мне на почту — вышлю файл лично: {OWNER_CONTACT}",
+        )
+        return
+
+    for fid in file_ids:
+        bot.send_document(chat_id, fid)
+
+    bot.send_message(
+        chat_id,
+        "✅ Спасибо за покупку!\n\n"
+        "Выше — ваш файл (или файлы). Если что-то не открылось — "
+        f"напишите мне: {OWNER_CONTACT}",
+    )
+
+@bot.message_handler(content_types=["successful_payment"])
+def on_paid(message):
+    key = message.successful_payment.invoice_payload
+    deliver_files(message.chat.id, key)
+
+# ---------- Помощник: пересылка PDF боту -> file_id ----------
+# Перешлите боту файл со склада — он ответит file_id.
+# Не работает на пересланных из канала, где бот админ? Работает: главное,
+# чтобы файл был документом (PDF).
+
+@bot.message_handler(content_types=["document"])
+def on_document(message):
+    if getattr(message, "forward_from_chat", None) is not None or message.forward_date:
+        fid = message.document.file_id
+        name = message.document.file_name or "файл"
+        bot.reply_to(
+            message,
+            f"Файл: {name}\nfile_id:\n{fid}\n\n"
+            "Скопируйте строку file_id в CATALOG напротив нужного товара.",
+        )
+    else:
+        bot.reply_to(
+            message,
+            "Это ваш файл — я работаю с пересланными из канала-склада.\n"
+            "Перешлите мне PDF из канала, и я пришлю его file_id.",
+        )
+
 # ---------- Оплата и возврат ----------
 
 @bot.callback_query_handler(func=lambda c: c.data == "pay_info")
@@ -167,16 +291,18 @@ def cb_pay_info(call):
     bot.send_message(
         call.message.chat.id,
         "💰 <b>Оплата</b>\n\n"
-        "Оплата проходит на защищённой странице Продамус. После оплаты вы сразу "
-        "получаете доступ к материалу — всё приходит автоматически.\n\n"
+        "Оплата проходит через ЮKassa прямо в Telegram — картой, SberPay, "
+        "T-Pay или СБП. После оплаты файл приходит автоматически.\n\n"
         "<b>Возврат</b>\n\n"
         "Все материалы — электронные товары. Доступ открывается мгновенно, "
         "поэтому возврат средств не производится. Покупая гайд или рассказ, вы "
-        "получаете описание его содержания на странице оплаты — ознакомьтесь перед покупкой.\n\n"
+        "получаете описание его содержания в описании товара — ознакомьтесь "
+        "перед покупкой.\n\n"
         "Если возникла техническая проблема (файл не открылся, оплата прошла, "
         f"а доступа нет) — напишите мне на почту: {OWNER_CONTACT}. Решим лично.",
         reply_markup=back_button(),
     )
 
-print("Бот запущен")
-bot.infinity_polling()
+if __name__ == "__main__":
+    print("Бот запущен")
+    bot.infinity_polling()
