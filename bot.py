@@ -227,7 +227,7 @@ def cb_buy(call):
 @bot.pre_checkout_query_handler(func=lambda q: True)
 def pre_checkout(query):
     #print(">>> Пришёл pre_checkout")
-  можно добавить доп. проверки; пока просто подтверждаем
+ # можно добавить доп. проверки; пока просто подтверждаем
     bot.answer_pre_checkout_query(query.id, ok=True)
 print(">>> Проверка пройдена, платёж одобрен")
 
