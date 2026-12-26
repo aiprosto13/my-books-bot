@@ -215,7 +215,7 @@ def cb_buy(call):
         call.message.chat.id,
         title=item["title"],
         description=item["title"] + ". Файл PDF придёт сразу после оплаты.",
-        payload=key,                 # метка товара: бот по ней выдаст файл
+        invoice_payload=key,                 # метка товара: бот по ней выдаст файл
         provider_token=PROVIDER_TOKEN,
         currency="RUB",
         prices=[types.LabeledPrice(label=item["title"], amount=item["price"])],
