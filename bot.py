@@ -264,7 +264,7 @@ def deliver_files(chat_id, key):
 def on_paid(message):
   print(">>> Оплата прошла:", message.successful_payment.invoice_payload)
   key = message.successful_payment.invoice_payload
-    deliver_files(message.chat.id, key)
+  deliver_files(message.chat.id, key)
 
 # ---------- Помощник: пересылка PDF боту -> file_id ----------
 # Перешлите боту файл со склада — он ответит file_id.
