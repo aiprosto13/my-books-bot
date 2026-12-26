@@ -27,25 +27,25 @@ CATALOG = {
     "kurier": {
         "title": "Гайд для курьеров",
         "price": 49900,          # в копейках: 49900 = 499 руб.
-        "file_id": "",
+        "file_id": "BQACAgIAAxkBAANnay9vLRsPYz5iX7FBBZD7KkDMJS8AAvy5AAKSHnlJWFFX58jjkW89BA",
         "type": "guide",
     },
     "taksist": {
         "title": "Гайд для таксистов",
         "price": 39900,
-        "file_id": "",
+        "file_id": "BQACAgIAAxkBAANpay9wkV0i9mKmtorClj38zxw71fUAAv25AAKSHnlJcILnA-XYlVE9BA",
         "type": "guide",
     },
     "arenda": {
         "title": "Гайд «Аренда авто под работу»",
         "price": 29900,
-        "file_id": "",
+        "file_id": "BQACAgIAAxkBAANray9w8E3Yh7s5fbtmpt79U5ZcJ_sAAv-5AAKSHnlJ7oNZllmDVG89BA",
         "type": "guide",
     },
     "agregatory": {
         "title": "Гайд «Все агрегаторы»",
         "price": 29900,
-        "file_id": "",
+        "file_id": "BQACAgIAAxkBAANtay9xNXGr1MP5RCIDhE_j_J_omtAAAv65AAKSHnlJkb8kISdzMdA9BA",
         "type": "guide",
     },
     "komplekt": {
@@ -59,37 +59,37 @@ CATALOG = {
     "rasskaz_posledniy_kurier": {
         "title": "Рассказ «Последний курьер»",
         "price": 14900,
-        "file_id": "",
+        "file_id": "BQACAgIAAxkBAANvay9xsCvKHjYqWbojAAEODQrE6M0bAAIEugACkh55Sda6TPtnNcurPQQ",
         "type": "story",
     },
     "povest_posledniy_kurier": {
         "title": "Повесть «Последний курьер»",
         "price": 29900,
-        "file_id": "",
+        "file_id": "BQACAgIAAxkBAANxay9x2Y5vO52uH9e6kHMOgX28hrgAAgO6AAKSHnlJMhpCimf8MEk9BA",
         "type": "story",
     },
     "rasskaz_nocnoy_tarif": {
         "title": "Рассказ «Ночной тариф»",
         "price": 14900,
-        "file_id": "",
+        "file_id": "BQACAgIAAxkBAANzay9yCfZDv--O_weVEaKWKac7a8UAAga6AAKSHnlJA9OciwZxHLA9BA",
         "type": "story",
     },
     "rasskaz_dom_bez_9_etazha": {
         "title": "Рассказ «Дом без девятого этажа»",
         "price": 14900,
-        "file_id": "",
+        "file_id": "BQACAgIAAxkBAAN1ay9yNRSaiUFDlep2tHSkW2uxzO4AAgW6AAKSHnlJ25N2YNg-4hs9BA",
         "type": "story",
     },
     "rasskaz_posledniy_passazhir": {
         "title": "Рассказ «Последний пассажир»",
         "price": 14900,
-        "file_id": "",
+        "file_id": "BQACAgIAAxkBAAN3ay9yXHRCTnNSwqVXxDGCuy27iR4AAge6AAKSHnlJiw-yDVna7l09BA",
         "type": "story",
     },
     "rasskaz_tarif_subbota": {
         "title": "Рассказ «Тариф Суббота»",
         "price": 14900,
-        "file_id": "",
+        "file_id": "BQACAgIAAxkBAAN5ay9ygo0sZ2jgNkryW8Gidxo_1tIAAgi6AAKSHnlJ8BxoaHE0erY9BA",
         "type": "story",
     },
 }
