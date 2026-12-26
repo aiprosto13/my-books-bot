@@ -15,7 +15,7 @@ print("Бот запущен")
 from telebot import types
 
 TOKEN = "9001973109:AAHCg4kLJAjnHrIrTUS_LCPCbIqVDtM8i9M"
-PROVIDER_TOKEN = "381764678:TEST:199935"
+PROVIDER_TOKEN = "381764678:TEST:1576566"
 OWNER_CONTACT = "aiprosto13@gmail.com"
 
 # ---------- Каталог ----------
