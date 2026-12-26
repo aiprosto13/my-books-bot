@@ -27,7 +27,7 @@ CATALOG = {
     # ---- Гайды ----
     "kurier": {
         "title": "Гайд для курьеров",
-        "price": 49900,          # в копейках: 49900 = 499 руб.
+        "price": 100,          # в копейках: 100 = 1 руб.
         "file_id": "BQACAgIAAxkBAANnay9vLRsPYz5iX7FBBZD7KkDMJS8AAvy5AAKSHnlJWFFX58jjkW89BA",
         "type": "guide",
     },
