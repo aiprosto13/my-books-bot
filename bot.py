@@ -11,6 +11,7 @@
 """
 
 import telebot
+print("Бот запущен")
 from telebot import types
 
 TOKEN = "9001973109:AAHCg4kLJAjnHrIrTUS_LCPCbIqVDtM8i9M"
